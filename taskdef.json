@@ -1,0 +1,42 @@
+{
+  "family": "onward-__ENVIRONMENT__-photos-app",
+  "networkMode": "awsvpc",
+  "requiresCompatibilities": ["FARGATE"],
+  "cpu": "512",
+  "memory": "1024",
+  "runtimePlatform": {
+    "cpuArchitecture": "X86_64",
+    "operatingSystemFamily": "LINUX"
+  },
+  "executionRoleArn": "__EXECUTION_ROLE_ARN__",
+  "taskRoleArn": "__TASK_ROLE_ARN__",
+  "containerDefinitions": [
+    {
+      "name": "onward-photos-app",
+      "image": "<IMAGE1_NAME>",
+      "essential": true,
+      "portMappings": [
+        { "containerPort": 8080, "protocol": "tcp" }
+      ],
+      "environment": [
+        { "name": "AWS_REGION", "value": "__AWS_REGION__" }
+      ],
+      "secrets": [
+        { "name": "PHOTO_BUCKET", "valueFrom": "arn:aws:ssm:__AWS_REGION__:__ACCOUNT_ID__:parameter/onward/__ENVIRONMENT__/storage/photo-bucket-name" },
+        { "name": "DB_HOST",      "valueFrom": "arn:aws:ssm:__AWS_REGION__:__ACCOUNT_ID__:parameter/onward/__ENVIRONMENT__/database/endpoint" },
+        { "name": "DB_PORT",      "valueFrom": "arn:aws:ssm:__AWS_REGION__:__ACCOUNT_ID__:parameter/onward/__ENVIRONMENT__/database/port" },
+        { "name": "DB_NAME",      "valueFrom": "arn:aws:ssm:__AWS_REGION__:__ACCOUNT_ID__:parameter/onward/__ENVIRONMENT__/database/name" },
+        { "name": "DB_USERNAME",  "valueFrom": "__DB_SECRET_ARN__:username::" },
+        { "name": "DB_PASSWORD",  "valueFrom": "__DB_SECRET_ARN__:password::" }
+      ],
+      "logConfiguration": {
+        "logDriver": "awslogs",
+        "options": {
+          "awslogs-group": "/onward/__ENVIRONMENT__/photos-app",
+          "awslogs-region": "__AWS_REGION__",
+          "awslogs-stream-prefix": "app"
+        }
+      }
+    }
+  ]
+}
