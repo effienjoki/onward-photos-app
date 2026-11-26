@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Upload | Onward delivery photos</title>
+    <link rel="stylesheet" th:href="@{/css/site.css}">
+</head>
+<body>
+<header th:replace="~{fragments :: nav}"></header>
+<main>
+    <h1>Upload a delivery photo</h1>
+
+    <p th:if="${error}" class="error" th:text="${error}">Error message</p>
+
+    <form th:action="@{/upload}" method="post" enctype="multipart/form-data">
+        <label>Photo
+            <input type="file" name="photo" accept="image/jpeg,image/png,image/webp" capture="environment" required>
+        </label>
+        <label>Title
+            <input type="text" name="title" maxlength="150" required th:value="${title}">
+        </label>
+        <label>Description
+            <textarea name="description" maxlength="1000" rows="3" th:text="${description}"></textarea>
+        </label>
+        <label>Delivery reference
+            <input type="text" name="deliveryReference" maxlength="50" th:value="${deliveryReference}">
+        </label>
+        <label>Uploaded by
+            <input type="text" name="uploadedBy" maxlength="100" th:value="${uploadedBy}">
+        </label>
+        <button type="submit">Upload</button>
+    </form>
+</main>
+</body>
+</html>

@@ -1,0 +1,48 @@
+:root {
+    --text: #1f2933;
+    --muted: #52606d;
+    --border: #d9e2ec;
+    --accent: #0b6e4f;
+    --background: #ffffff;
+    --card: #f7f9fb;
+    --error: #b42318;
+}
+@media (prefers-color-scheme: dark) {
+    :root {
+        --text: #e4e7eb;
+        --muted: #9aa5b1;
+        --border: #3e4c59;
+        --accent: #3ebd93;
+        --background: #121417;
+        --card: #1c2025;
+        --error: #f97066;
+    }
+}
+* { box-sizing: border-box; }
+body {
+    font-family: system-ui, sans-serif;
+    margin: 0;
+    color: var(--text);
+    background: var(--background);
+}
+main { max-width: 64rem; margin: 0 auto; padding: 1rem; }
+.site-header {
+    display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem;
+    align-items: center; justify-content: space-between;
+    padding: 0.75rem 1rem; border-bottom: 1px solid var(--border);
+}
+.site-header nav a { margin-right: 1rem; color: var(--accent); text-decoration: none; }
+.message { padding: 0.75rem; border: 1px solid var(--accent); border-radius: 0.5rem; }
+.error { padding: 0.75rem; border: 1px solid var(--error); color: var(--error); border-radius: 0.5rem; }
+form { display: grid; gap: 1rem; max-width: 32rem; }
+label { display: grid; gap: 0.25rem; font-weight: 600; }
+input, textarea, button { font: inherit; padding: 0.6rem; }
+input, textarea { border: 1px solid var(--border); border-radius: 0.4rem; background: var(--background); color: var(--text); }
+button { background: var(--accent); color: #ffffff; border: none; border-radius: 0.4rem; cursor: pointer; }
+.gallery { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); padding: 0; list-style: none; }
+.card { background: var(--card); border: 1px solid var(--border); border-radius: 0.5rem; overflow: hidden; }
+.card img { width: 100%; height: 12rem; object-fit: cover; display: block; }
+.card div { padding: 0.75rem; }
+.card h2 { font-size: 1rem; margin: 0 0 0.25rem; }
+.card p { margin: 0.25rem 0; }
+.muted { color: var(--muted); font-size: 0.875rem; }

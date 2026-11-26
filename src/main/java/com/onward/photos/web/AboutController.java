@@ -19,7 +19,7 @@ public class AboutController {
 
     @GetMapping("/")
     public String home() {
-        return "redirect:/about";
+        return "redirect:/gallery";
     }
 
     @GetMapping("/about")
