@@ -5,9 +5,11 @@ spring:
   application:
     name: onward-photos
   datasource:
-    url: jdbc:postgresql://${DB_HOST}:${DB_PORT:5432}/${DB_NAME}?sslmode=require
-    username: ${DB_USERNAME}
-    password: ${DB_PASSWORD}
+    # The AWS JDBC wrapper gets the username and password from the RDS-managed secret
+    # each time it opens a connection. After RDS rotates the password (every 7 days),
+    # a failed login makes it read the secret again, so the app keeps working.
+    driver-class-name: software.amazon.jdbc.Driver
+    url: jdbc:aws-wrapper:postgresql://${DB_HOST}:${DB_PORT:5432}/${DB_NAME}?sslmode=require&wrapperPlugins=awsSecretsManager&secretsManagerSecretId=${DB_SECRET_ARN}&secretsManagerRegion=${AWS_REGION}
   servlet:
     multipart:
       max-file-size: 10MB
@@ -24,3 +26,8 @@ onward:
   lab-name: Storing and Serving Delivery Photos
   photo-bucket: ${PHOTO_BUCKET}
   aws-region: ${AWS_REGION}
+  cdn:
+    domain: ${CLOUDFRONT_DOMAIN}
+    key-pair-id: ${CLOUDFRONT_KEY_PAIR_ID}
+    private-key: ${CLOUDFRONT_PRIVATE_KEY}
+    link-lifetime: 5m

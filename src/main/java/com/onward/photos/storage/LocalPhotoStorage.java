@@ -34,7 +34,6 @@ public class LocalPhotoStorage implements PhotoStorage {
         }
     }
 
-    @Override
     public InputStream load(String key) {
         try {
             return Files.newInputStream(resolve(key));

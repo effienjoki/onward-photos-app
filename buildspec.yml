@@ -6,6 +6,7 @@ version: 0.2
 #   TASK_ROLE_ARN       the role the app runs with (S3 access)
 #   EXECUTION_ROLE_ARN  the role ECS uses to start the app (image, logs, secrets)
 #   DB_SECRET_ARN       the RDS-managed secret with the database username and password
+#   SIGNING_KEY_SECRET_ARN  the secret with the private key that signs CloudFront photo links
 # CodeBuild itself provides AWS_REGION and CODEBUILD_RESOLVED_SOURCE_VERSION.
 
 phases:
@@ -15,7 +16,10 @@ phases:
       - echo "Signing in to Amazon ECR"
       - aws ecr get-login-password --region "$AWS_REGION" | docker login --username AWS --password-stdin "${REPOSITORY_URI%%/*}"
       - ACCOUNT_ID=$(aws sts get-caller-identity --query Account --output text)
-      - IMAGE_TAG=$(echo "$CODEBUILD_RESOLVED_SOURCE_VERSION" | cut -c 1-7)
+      # Commit plus build number: you can still see which commit an image came from,
+      # and re-running the pipeline on the same commit makes a new, unique tag
+      # (the ECR repository does not allow a tag to be overwritten).
+      - IMAGE_TAG="$(echo "$CODEBUILD_RESOLVED_SOURCE_VERSION" | cut -c 1-7)-$CODEBUILD_BUILD_NUMBER"
       - echo "Image tag is $IMAGE_TAG"
   build:
     on-failure: ABORT
@@ -34,6 +38,7 @@ phases:
         -e "s|__TASK_ROLE_ARN__|$TASK_ROLE_ARN|g"
         -e "s|__EXECUTION_ROLE_ARN__|$EXECUTION_ROLE_ARN|g"
         -e "s|__DB_SECRET_ARN__|$DB_SECRET_ARN|g"
+        -e "s|__SIGNING_KEY_SECRET_ARN__|$SIGNING_KEY_SECRET_ARN|g"
         taskdef.json
 
 artifacts:

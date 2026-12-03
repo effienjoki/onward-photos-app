@@ -17,7 +17,7 @@
 
     <ul class="gallery">
         <li class="card" th:each="photo : ${photos}">
-            <img th:src="@{/photos/{id}/image(id=${photo.id})}" th:alt="${photo.title}" loading="lazy">
+            <img th:src="${imageUrls[photo.id]}" th:alt="${photo.title}" loading="lazy">
             <div>
                 <h2 th:text="${photo.title}">Title</h2>
                 <p th:if="${photo.description}" th:text="${photo.description}">Description</p>

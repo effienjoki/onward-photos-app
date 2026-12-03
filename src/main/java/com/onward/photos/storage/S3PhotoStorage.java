@@ -8,7 +8,6 @@ import org.springframework.stereotype.Component;
 
 import software.amazon.awssdk.core.sync.RequestBody;
 import software.amazon.awssdk.services.s3.S3Client;
-import software.amazon.awssdk.services.s3.model.GetObjectRequest;
 import software.amazon.awssdk.services.s3.model.PutObjectRequest;
 
 @Component
@@ -32,14 +31,5 @@ public class S3PhotoStorage implements PhotoStorage {
                 .cacheControl("max-age=31536000, immutable")
                 .build();
         s3.putObject(request, RequestBody.fromInputStream(content, size));
-    }
-
-    @Override
-    public InputStream load(String key) {
-        GetObjectRequest request = GetObjectRequest.builder()
-                .bucket(bucket)
-                .key(key)
-                .build();
-        return s3.getObject(request);
     }
 }

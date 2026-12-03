@@ -1,0 +1,16 @@
+# Build output
+target/
+
+# IntelliJ
+.idea/
+*.iml
+
+# Operating system
+.DS_Store
+Thumbs.db
+
+# Safety net: never commit keys or secrets
+*.pem
+*.key
+.env
+*.secret

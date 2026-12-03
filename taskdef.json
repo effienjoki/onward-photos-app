@@ -19,15 +19,17 @@
         { "containerPort": 8080, "protocol": "tcp" }
       ],
       "environment": [
-        { "name": "AWS_REGION", "value": "__AWS_REGION__" }
+        { "name": "AWS_REGION", "value": "__AWS_REGION__" },
+        { "name": "DB_SECRET_ARN", "value": "__DB_SECRET_ARN__" }
       ],
       "secrets": [
         { "name": "PHOTO_BUCKET", "valueFrom": "arn:aws:ssm:__AWS_REGION__:__ACCOUNT_ID__:parameter/onward/__ENVIRONMENT__/storage/photo-bucket-name" },
         { "name": "DB_HOST",      "valueFrom": "arn:aws:ssm:__AWS_REGION__:__ACCOUNT_ID__:parameter/onward/__ENVIRONMENT__/database/endpoint" },
         { "name": "DB_PORT",      "valueFrom": "arn:aws:ssm:__AWS_REGION__:__ACCOUNT_ID__:parameter/onward/__ENVIRONMENT__/database/port" },
         { "name": "DB_NAME",      "valueFrom": "arn:aws:ssm:__AWS_REGION__:__ACCOUNT_ID__:parameter/onward/__ENVIRONMENT__/database/name" },
-        { "name": "DB_USERNAME",  "valueFrom": "__DB_SECRET_ARN__:username::" },
-        { "name": "DB_PASSWORD",  "valueFrom": "__DB_SECRET_ARN__:password::" }
+        { "name": "CLOUDFRONT_DOMAIN",      "valueFrom": "arn:aws:ssm:__AWS_REGION__:__ACCOUNT_ID__:parameter/onward/__ENVIRONMENT__/cdn/domain" },
+        { "name": "CLOUDFRONT_KEY_PAIR_ID", "valueFrom": "arn:aws:ssm:__AWS_REGION__:__ACCOUNT_ID__:parameter/onward/__ENVIRONMENT__/cdn/key-pair-id" },
+        { "name": "CLOUDFRONT_PRIVATE_KEY", "valueFrom": "__SIGNING_KEY_SECRET_ARN__:privateKey::" }
       ],
       "logConfiguration": {
         "logDriver": "awslogs",

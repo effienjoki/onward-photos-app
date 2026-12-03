@@ -20,6 +20,7 @@
     <properties>
         <java.version>21</java.version>
         <aws.sdk.version>2.59.10</aws.sdk.version>
+        <aws.jdbc.wrapper.version>2.5.4</aws.jdbc.wrapper.version>
     </properties>
 
     <dependencies>
@@ -55,6 +56,23 @@
             <artifactId>postgresql</artifactId>
             <scope>runtime</scope>
         </dependency>
+        <!-- Reads the database password from Secrets Manager when it connects,
+             and reads it again after RDS rotates it -->
+        <dependency>
+            <groupId>software.amazon.jdbc</groupId>
+            <artifactId>aws-advanced-jdbc-wrapper</artifactId>
+            <version>${aws.jdbc.wrapper.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>software.amazon.awssdk</groupId>
+            <artifactId>secretsmanager</artifactId>
+        </dependency>
+        <!-- The wrapper's Secrets Manager plugin reads the secret with Jackson 2
+             (Spring Boot 4 itself uses Jackson 3) -->
+        <dependency>
+            <groupId>com.fasterxml.jackson.core</groupId>
+            <artifactId>jackson-databind</artifactId>
+        </dependency>
         <dependency>
             <groupId>com.h2database</groupId>
             <artifactId>h2</artifactId>
@@ -65,6 +83,12 @@
         <dependency>
             <groupId>software.amazon.awssdk</groupId>
             <artifactId>s3</artifactId>
+        </dependency>
+
+        <!-- AWS: signed CloudFront links for viewing photos -->
+        <dependency>
+            <groupId>software.amazon.awssdk</groupId>
+            <artifactId>cloudfront</artifactId>
         </dependency>
 
         <!-- Tests -->
