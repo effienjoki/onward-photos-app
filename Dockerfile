@@ -15,6 +15,9 @@ FROM public.ecr.aws/amazoncorretto/amazoncorretto:21-al2023-headless
 WORKDIR /app
 COPY --from=build /workspace/target/app.jar app.jar
 
+# curl is used by the ECS container health check (see taskdef.json)
+RUN dnf install -y curl-minimal && dnf clean all
+
 # Never run as the all-powerful root user
 USER 10001
 

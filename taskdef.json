@@ -18,6 +18,13 @@
       "portMappings": [
         { "containerPort": 8080, "protocol": "tcp" }
       ],
+      "healthCheck": {
+        "command": ["CMD-SHELL", "curl -fs http://localhost:8080/actuator/health || exit 1"],
+        "interval": 30,
+        "timeout": 5,
+        "retries": 3,
+        "startPeriod": 90
+      },
       "environment": [
         { "name": "AWS_REGION", "value": "__AWS_REGION__" },
         { "name": "DB_SECRET_ARN", "value": "__DB_SECRET_ARN__" }
